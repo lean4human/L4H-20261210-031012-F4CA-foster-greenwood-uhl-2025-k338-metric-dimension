@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 3 represents labels 1 through 3 and Fin 8 represents labels 1 through 8, including both endpoints.",
+      "clause": "vertex-domain",
+      "conclusion": "Every paper triple has exactly one Lean representative, and each Lean vertex yields one paper triple.",
+      "definitions": "The nested pair type is a triple in which each Fin value maps to its one-based paper label by adding one.",
+      "dependencies": "Mathlib supplies the bounded Fin coordinate types and the nested Cartesian product of types.",
+      "hypotheses": "The first and second factors each have order 3 and the third has order 8, as stated in Example 5.2.",
+      "nonvacuity": "The product has 72 vertices. For example, the zero triple represents the paper vertex (1,1,1).",
+      "quantifiers": "Each vertex is specified by one choice in each of three coordinate sets. The theorem fixes the parameter n to 8.",
+      "scope_and_credit": "Section 1 gives the general triple convention. Example 5.2 specifies the single instance recorded here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal vertices have no loop. Sharing even one coordinate prevents adjacency, including when the other two coordinates differ.",
+      "clause": "adjacency",
+      "conclusion": "The adjacency equivalence from Section 1 is expressed by the conjunction of the three coordinate inequalities.",
+      "definitions": "Distinct vertices in each complete factor are adjacent, and the direct product takes the conjunction of the three factor adjacencies.",
+      "dependencies": "The SimpleGraph structure records symmetric adjacency and looplessness for the stated coordinate relation.",
+      "hypotheses": "The comparison uses vertices of the product with factor orders 3, 3 and 8 and imposes no landmark conditions.",
+      "nonvacuity": "The paper vertices (1,1,1) and (2,2,2) give an adjacent pair, since all three coordinate values differ.",
+      "quantifiers": "For every vertex pair, adjacency holds exactly when each of the three coordinate inequalities holds.",
+      "scope_and_credit": "The product adjacency is from Section 1 of the paper and is specialized to the graph of Example 5.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pairs with u = v are excluded. When one endpoint is a landmark, its self-distance is zero and its distance to the other endpoint is positive.",
+      "clause": "shortest-path-resolution",
+      "conclusion": "The all-pairs condition implies the condition for pairs outside the landmark set. For a pair containing a landmark, that landmark separates the pair.",
+      "definitions": "The predicate uses SimpleGraph.dist for shortest-path distance. The landmark is a member of the given Finset.",
+      "dependencies": "The distance comparison uses the original product graph and membership in the stated landmark set, together with connectivity for the self-distance argument.",
+      "hypotheses": "Section 1 establishes connectivity here by choosing a common neighbor with every coordinate different from both endpoints.",
+      "nonvacuity": "The graph has distinct pairs, so an empty set cannot resolve it. The full vertex set resolves it by the self-distance argument.",
+      "quantifiers": "For all distinct vertices u and v, some landmark w in the given finite set must give unequal distances.",
+      "scope_and_credit": "Section 1 defines resolution for pairs outside W. The all-pairs version used in the frozen Lean definition is equivalent on this graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set cannot resolve the 72-vertex graph. The full vertex set witnesses a size, so the empty-infimum case does not occur.",
+      "clause": "minimum-cardinality",
+      "conclusion": "Taking the least attainable size gives the minimum cardinality asked for in Section 1 and used in Example 5.2.",
+      "definitions": "The metric dimension is sInf of the attainable natural sizes. On this nonempty set of natural numbers sInf is its least member.",
+      "dependencies": "The size set combines finite cardinality with the resolving predicate. Its minimum uses the well-order of the natural numbers.",
+      "hypotheses": "The graph has finitely many vertices and is connected, so its whole vertex set is a finite resolving set.",
+      "nonvacuity": "The full vertex set gives one attainable cardinality. The Figure 2 construction gives another attainable cardinality, 16.",
+      "quantifiers": "A candidate natural size k is attainable exactly when some finite resolving set has cardinality k.",
+      "scope_and_credit": "The minimum is over all resolving sets of this graph. The paper’s basic landmark system restrictions are irrelevant to the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s bounds permit 15 or 16. A size-15 resolving set would falsify this equality, and a size-16 witness establishes its upper-bound part.",
+      "clause": "exact-value",
+      "conclusion": "The target asserts equality to 16. This entails both a resolving set of size 16 and a lower bound of 16 on every resolving set.",
+      "definitions": "K(3,3,8) is the direct product with the stated coordinate adjacency. Its dimension is the least attainable landmark count.",
+      "dependencies": "The frozen equality depends on the three target definitions. The supplied solution applies the fixed upstream equality for those same definitions.",
+      "hypotheses": "The authors’ lower and upper bounds supply context for the question. The Lean proposition uses the three fixed factor orders directly.",
+      "nonvacuity": "Figure 2 gives an actual resolving set of size 16. Equality requires the additional exclusion of all smaller resolving sets.",
+      "quantifiers": "The target fixes a single product graph and one natural equality. Its lower-bound content applies to every resolving set of that graph.",
+      "scope_and_credit": "Foster-Greenwood and Uhl give the bounds and the 16-point construction. The imported exact-value question is an instance of Section 5.1, and the cited TrureTuring theorem provides the exact value.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a5aee17c4daa3ae3d53709e81577c137d6d65596993dea9b591f1b1acf70acd",
+  "repository": "lean4human/L4H-20261210-031012-F4CA-foster-greenwood-uhl-2025-k338-metric-dimension",
+  "reviewer_operation": "site-review--d2VzPplA-QzOYo0LIgFuhksg4_gNBLvlhG1E0CDR-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact graph and the proposed value are fixed in the original statement. The anchored clauses account for the factor domains, coordinate adjacency, shortest-path resolution and minimum cardinality. The paper’s bounds motivate the single equality, and its broader cone questions have distinct scopes. The construction in Figure 2 and the later exact Lean declaration are credited to their respective sources.",
+  "source_digest": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3",
+  "target_id": "proposition"
+}
