@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-031012-F4CA-foster-greenwood-uhl-2025-k338-metric-dimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Foster-Greenwood and Uhl’s Example 5.2 gives the bounds\n$$\n15 \\le \\dim(K_3 \\times K_3 \\times K_8) \\le 16.\n$$\nDetermine the exact metric dimension. Is $\\dim(K_3 \\times K_3 \\times K_8)=16$?",
+          "title": "The metric dimension of the direct product K₃ × K₃ × K₈",
+          "value": "The exact value settles which of the two bounds in Example 5.2 is attained by $K_3\\times K_3\\times K_8$, a specific case of the upper-cone question."
+        },
+        "zh": {
+          "statement": "Foster-Greenwood 和 Uhl 的例 5.2 给出界限\n$$\n15 \\le \\dim(K_3 \\times K_3 \\times K_8) \\le 16.\n$$\n求这个图的度量维数。是否有 $\\dim(K_3 \\times K_3 \\times K_8)=16$？",
+          "title": "完全图直积 K₃ × K₃ × K₈ 的度量维数",
+          "value": "确定精确值可以判定 $K_3\\times K_3\\times K_8$ 达到例 5.2 的哪一端界限，从而解决上锥问题中的这个特例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Briana Foster-Greenwood",
+          "Christine Uhl"
+        ],
+        "locator": "§5.1, p. 19, Example 5.2 and the preceding open question about the upper cone. The 16-landmark resolving set is shown in Figure 2 on p. 20.",
+        "path": "README.md",
+        "prior_credit": "Foster-Greenwood and Uhl give the bounds 15 and 16 in Example 5.2 and exhibit a resolving set of size 16 in Figure 2. The cited TrureTuring theorem formalizes the matching lower bound and attainment and proves that the metric dimension is 16.",
+        "revision": "e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
+        "sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3"
+      },
+      "state": "preparing",
+      "target_digest": "a6b5d209c7e6259631479cfd10a58766ed9ae98f9bf664e96413f0e40afb5ba2"
+    }
+  }
 }
