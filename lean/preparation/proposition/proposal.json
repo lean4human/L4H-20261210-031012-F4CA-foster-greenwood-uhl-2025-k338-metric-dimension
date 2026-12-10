@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The vertices are triples $(x_1,x_2,x_3)$ with $x_1,x_2\\in\\{1,2,3\\}$ and $x_3\\in\\{1,\\ldots,8\\}$.",
+      "id": "vertex-domain",
+      "lean_fragment": "SimpleGraph ((Fin 3 × Fin 3) × Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two vertices are adjacent exactly when they differ in all three coordinates.",
+      "id": "adjacency",
+      "lean_fragment": "Adj u v := u.1.1 ≠ v.1.1 ∧ u.1.2 ≠ v.1.2 ∧ u.2 ≠ v.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_G$ for shortest-path distance in this graph.\n\nA set $W$ of vertices resolves $G$ if for each pair of distinct vertices $u,v$ there is a landmark $w\\in W$ such that $d_G(u,w)\\ne d_G(v,w)$. Pairs containing a landmark are distinguished by distance zero to that landmark, so this agrees with the paper’s definition using pairs outside $W$.",
+      "id": "shortest-path-resolution",
+      "lean_fragment": "∀ u v : V, u ≠ v → ∃ w ∈ S, G.dist u w ≠ G.dist v w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The metric dimension $\\dim(G)$ is the smallest cardinality of a resolving set.",
+      "id": "minimum-cardinality",
+      "lean_fragment": "sInf {k : ℕ | ∃ S : Finset V, S.card = k ∧ K338Import.Resolves G S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Foster-Greenwood and Uhl’s Example 5.2 gives the bounds\n$$\n15 \\le \\dim(K_3 \\times K_3 \\times K_8) \\le 16.\n$$\nDetermine the exact metric dimension. Is $\\dim(K_3 \\times K_3 \\times K_8)=16$?",
+      "id": "exact-value",
+      "lean_fragment": "K338Import.metricDimension (K338Import.graph 8) = 16",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the assertion that the minimum landmark count is 16. A proof establishes a resolving set of size 16 and excludes every smaller resolving set.",
+      "credit": "Briana Foster-Greenwood and Christine Uhl give the bounds in Example 5.2 and the size-16 construction in Figure 2. TrureTuring supplies the exact value in the cited fixed Lean declaration.",
+      "motivation": "Example 5.2 narrows the metric dimension of the direct product to 15 or 16. Determining the value settles this instance of the upper-cone question.",
+      "statement": "Foster-Greenwood and Uhl’s Example 5.2 gives the bounds\n$$\n15 \\le \\dim(K_3 \\times K_3 \\times K_8) \\le 16.\n$$\nDetermine the exact metric dimension. Is $\\dim(K_3 \\times K_3 \\times K_8)=16$?",
+      "title": "The metric dimension of the direct product K₃ × K₃ × K₈"
+    },
+    "zh": {
+      "contribution": "目标断言分辨集的最小基数为 16。证明需给出一个含 16 个顶点的分辨集，并排除所有更小的分辨集。",
+      "credit": "Briana Foster-Greenwood 和 Christine Uhl 在例 5.2 给出界限，并在图 2 给出 16 点构造。所引 TrureTuring 固定 Lean 声明证明了精确值。",
+      "motivation": "例 5.2 将该完全图直积的度量维数限定为 15 或 16。确定其精确值可解决上锥问题中的这个实例。",
+      "statement": "Foster-Greenwood 和 Uhl 的例 5.2 给出界限\n$$\n15 \\le \\dim(K_3 \\times K_3 \\times K_8) \\le 16.\n$$\n求这个图的度量维数。是否有 $\\dim(K_3 \\times K_3 \\times K_8)=16$？",
+      "title": "完全图直积 K₃ × K₃ × K₈ 的度量维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031012-F4CA-foster-greenwood-uhl-2025-k338-metric-dimension",
+  "review_scope": {
+    "boundary_cases": "Identical vertices are excluded from the resolving condition. Distinct vertices with a shared coordinate are nonadjacent and have distance two. A pair with a landmark is separated by that landmark.",
+    "correspondence": {
+      "conclusion": "The frozen target is the positive equality at 16 for this single graph. Its truth determines which endpoint of the paper’s bounds is the minimum.",
+      "correspondence": "Zero-based Fin values correspond to the paper’s labels by adding one. A distinct pair containing a landmark is separated by distance zero versus positive distance, so the two resolving predicates agree on this connected graph.",
+      "definitions": "Section 1 defines direct-product adjacency by coordinatewise adjacency, uses shortest-path distance, and minimizes the cardinality of a resolving set.",
+      "hypotheses": "The factors have fixed orders 3, 3 and 8. All coordinates have at least three choices, so a vertex differing from both endpoints in each coordinate gives a common neighbor.",
+      "reviewer": "site-review--d2VzPplA-QzOYo0LIgFuhksg4_gNBLvlhG1E0CDR-0",
+      "scope": "The target addresses the exact minimum in Example 5.2. Section 5.1 asks a broader classification question. Section 5.2 poses a distinct lower-cone classification and describes a construction challenge.",
+      "source_statement": "Section 5.1, Example 5.2 of arXiv:2507.16169v1 gives 15 ≤ dim(K(3,3,8)) ≤ 16. The preceding paragraph poses the upper-cone question and Figure 2 exhibits a 16-landmark set."
+    },
+    "dependencies": "The target imports Mathlib for SimpleGraph, graph distance, Finset and natural infima. The proof candidate invokes the fixed TrureTuring theorem of the same equality.",
+    "domains": "The vertices have type (Fin 3 × Fin 3) × Fin 8. Landmark sets are finite subsets of those 72 vertices and candidate sizes are natural numbers.",
+    "nonvacuity": "The full vertex set resolves the connected graph, and Figure 2 gives a resolving set of size 16. The natural infimum is the minimum of a nonempty set of sizes.",
+    "preparer": "site-publication-e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
+    "reviewer": "site-review--d2VzPplA-QzOYo0LIgFuhksg4_gNBLvlhG1E0CDR-0",
+    "source_sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3",
+    "target_digest": "a6b5d209c7e6259631479cfd10a58766ed9ae98f9bf664e96413f0e40afb5ba2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Briana Foster-Greenwood",
+      "Christine Uhl"
+    ],
+    "locator": "§5.1, p. 19, Example 5.2 and the preceding open question about the upper cone. The 16-landmark resolving set is shown in Figure 2 on p. 20.",
+    "path": "README.md",
+    "prior_credit": "Foster-Greenwood and Uhl give the bounds 15 and 16 in Example 5.2 and exhibit a resolving set of size 16 in Figure 2. The cited TrureTuring theorem formalizes the matching lower bound and attainment and proves that the metric dimension is 16.",
+    "revision": "e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
+    "sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3"
+  },
+  "source_digest": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3",
+  "sources": {
+    "README.md": {
+      "sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Two vertices are adjacent exactly when all three coordinates differ. -/\ndef K338Import.graph (n : ℕ) : SimpleGraph ((Fin 3 × Fin 3) × Fin n) where\n  Adj u v := u.1.1 ≠ v.1.1 ∧ u.1.2 ≠ v.1.2 ∧ u.2 ≠ v.2\n  symm := by\n    constructor\n    intro u v h\n    exact ⟨Ne.symm h.1, Ne.symm h.2.1, Ne.symm h.2.2⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Every pair of distinct vertices has different distances to some landmark. -/\ndef K338Import.Resolves {V : Type*} (G : SimpleGraph V) (S : Finset V) : Prop :=\n  ∀ u v : V, u ≠ v → ∃ w ∈ S, G.dist u w ≠ G.dist v w\n\n/-- Take the infimum of the attainable resolving-set sizes in the naturals. -/\nnoncomputable def K338Import.metricDimension {V : Type*} (G : SimpleGraph V) : ℕ :=\n  sInf {k : ℕ | ∃ S : Finset V, S.card = k ∧ K338Import.Resolves G S}\n\n/-- The exact metric dimension for the graph in Example 5.2. -/\ndef wishpool_target_prop : Prop :=\n  K338Import.metricDimension (K338Import.graph 8) = 16\n",
+    "state": "preparing",
+    "target_digest": "a6b5d209c7e6259631479cfd10a58766ed9ae98f9bf664e96413f0e40afb5ba2"
+  },
+  "target_id": "proposition"
+}

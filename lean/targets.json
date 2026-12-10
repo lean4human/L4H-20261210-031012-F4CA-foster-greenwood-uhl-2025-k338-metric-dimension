@@ -24,6 +24,30 @@
           "value": "确定精确值可以判定 $K_3\\times K_3\\times K_8$ 达到例 5.2 的哪一端界限，从而解决上锥问题中的这个特例。"
         }
       },
+      "review": {
+        "boundary_cases": "Identical vertices are excluded from the resolving condition. Distinct vertices with a shared coordinate are nonadjacent and have distance two. A pair with a landmark is separated by that landmark.",
+        "correspondence": {
+          "conclusion": "The frozen target is the positive equality at 16 for this single graph. Its truth determines which endpoint of the paper’s bounds is the minimum.",
+          "correspondence": "Zero-based Fin values correspond to the paper’s labels by adding one. A distinct pair containing a landmark is separated by distance zero versus positive distance, so the two resolving predicates agree on this connected graph.",
+          "definitions": "Section 1 defines direct-product adjacency by coordinatewise adjacency, uses shortest-path distance, and minimizes the cardinality of a resolving set.",
+          "hypotheses": "The factors have fixed orders 3, 3 and 8. All coordinates have at least three choices, so a vertex differing from both endpoints in each coordinate gives a common neighbor.",
+          "reviewer": "site-review--d2VzPplA-QzOYo0LIgFuhksg4_gNBLvlhG1E0CDR-0",
+          "scope": "The target addresses the exact minimum in Example 5.2. Section 5.1 asks a broader classification question. Section 5.2 poses a distinct lower-cone classification and describes a construction challenge.",
+          "source_statement": "Section 5.1, Example 5.2 of arXiv:2507.16169v1 gives 15 ≤ dim(K(3,3,8)) ≤ 16. The preceding paragraph poses the upper-cone question and Figure 2 exhibits a 16-landmark set."
+        },
+        "dependencies": "The target imports Mathlib for SimpleGraph, graph distance, Finset and natural infima. The proof candidate invokes the fixed TrureTuring theorem of the same equality.",
+        "domains": "The vertices have type (Fin 3 × Fin 3) × Fin 8. Landmark sets are finite subsets of those 72 vertices and candidate sizes are natural numbers.",
+        "evidence": {
+          "audit_sha256": "8a75088dbe1f3e910e997654b9c21f5cfb50fcf0599ddc294e5fb4db72a120c5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a5aee17c4daa3ae3d53709e81577c137d6d65596993dea9b591f1b1acf70acd"
+        },
+        "nonvacuity": "The full vertex set resolves the connected graph, and Figure 2 gives a resolving set of size 16. The natural infimum is the minimum of a nonempty set of sizes.",
+        "preparer": "site-publication-e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
+        "reviewer": "site-review--d2VzPplA-QzOYo0LIgFuhksg4_gNBLvlhG1E0CDR-0",
+        "source_sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3",
+        "target_digest": "a6b5d209c7e6259631479cfd10a58766ed9ae98f9bf664e96413f0e40afb5ba2"
+      },
       "source": {
         "authors": [
           "Briana Foster-Greenwood",
@@ -35,7 +59,7 @@
         "revision": "e10039b9fb3f79be7b09b0fc1d4df156ea4b08f5",
         "sha256": "f7644cf53b0cb4085c21e60846b52fc85edc0129b8de99473cd92296b2d192b3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6b5d209c7e6259631479cfd10a58766ed9ae98f9bf664e96413f0e40afb5ba2"
     }
   }
